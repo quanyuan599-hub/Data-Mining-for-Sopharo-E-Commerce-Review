@@ -1,37 +1,60 @@
-# Sephora Review Topic Mining
+# Sephora E-Commerce Review Data Mining
 
-Python analysis of instructor-provided Sephora skincare reviews for a university data analytics project. The script compares review themes for **Drunk Elephant**, **Tatcha**, and **The Ordinary**.
+An end-to-end university data analytics project using instructor-provided Sephora skincare reviews. The project examines consumer feedback on **Drunk Elephant** and compares it with **Tatcha** and **The Ordinary**. The repository now presents the full project structure, from raw review files through cleaning, sampling, text mining, modeling, visualization, and recommendations.
 
-## What the script does
+## Project workflow
 
-1. Reads a cleaned review CSV and keeps the three focal brands.
-2. Selects the five most-reviewed products per brand and samples 2,000 reviews per brand across submission months.
-3. Cleans review text, creates TF-IDF word and phrase features, and extracts eight themes with non-negative matrix factorization (NMF).
-4. Assigns each review a dominant theme and compares theme prevalence by brand and skin type.
-5. Saves CSV tables and PNG charts.
+| Stage | Code | Purpose |
+| --- | --- | --- |
+| Raw data | `RawData/` | Sephora review CSVs and product metadata supplied for the course |
+| Task 1 | `code/Task1/clean_data.py` | Merge review files, clean and audit records, prepare analysis data |
+| Task 2 | `code/Task2/` | Select leading products and construct time-stratified brand samples |
+| Task 3 | `code/Task3/` | Discover review themes using TF-IDF and NMF; compare prevalence by brand and skin type |
+| Feature engineering | `code/feature_engineering_text_signals.py` | Create structured text signals for downstream analysis |
+| Task 4 | `code/Task4/task4_modeling.py` | Model recommendation outcomes and examine explanatory features |
+| Task 5 | `code/Task5/` | Combine analytical evidence into prioritized recommendations |
+| Bonus | `code/bouns/` | Optional enrichment from official product pages |
 
-The custom `stratified_sample()` function calculates monthly sample quotas, adjusts rounding to reach the requested sample size, and samples reproducibly with a fixed random seed.
+The `code/Task3/task3_nmf_offline.py` variant runs the NMF analysis without the online SBERT model. Its saved tables and charts are in `code/Task3/task3_nmf_offline_outputs/`. The `task3_nmf_offline_outputs.zip` file is a copy of those outputs.
 
-## Run locally
+## Key methods
 
-Install Python 3.10 or newer and the required packages:
+- **Data preparation:** review-file merging, data quality checks, product selection, and time-stratified sampling.
+- **Text mining:** review text cleaning, TF-IDF features, NMF topic extraction, keyword-based theme interpretation, and brand and skin-type comparisons.
+- **Modeling:** logistic regression and random forest analysis of recommendation outcomes, with validation and feature-importance methods in the Task 4 script.
+- **Communication:** generated tables, figures, and recommendation analysis.
 
-```bash
-python -m pip install pandas numpy matplotlib seaborn scikit-learn
+These are analytical associations and summaries of review language. They do not establish causal effects or represent every Sephora customer. A review can discuss multiple concerns even when the NMF output assigns one dominant theme.
+
+## Repository layout
+
+```text
+RawData/                         Instructor-provided source CSVs
+code/Task1/                      Cleaning
+code/Task2/                      Product selection and sampling
+code/Task3/                      Topic mining and saved NMF outputs
+code/Task4/                      Modeling and figure/document generation
+code/Task5/                      Recommendation analysis
+code/feature_engineering_text_signals.py
+code/bouns/                      Optional web enrichment (original folder name)
 ```
 
-Run the script with an absolute or relative path to your cleaned CSV:
+## Running the code
+
+Use Python 3.10 or newer. Install the core packages with:
 
 ```bash
-python task3_nmf_offline_outputs/task3_nmf_offline.py --input /path/to/reviews_cleaned.csv --output-dir ./results
+python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell, put paths containing spaces in double quotes. The CSV must contain review text, product and brand identifiers, and submission dates; see the `usecols` list in `main()` for the fields used. The script's older default paths refer to the original development computer, so pass `--input` and `--output-dir` explicitly.
+For the offline NMF stage, pass explicit paths to a cleaned review CSV and an output directory:
 
-The repository includes generated summary tables and figures in `task3_nmf_offline_outputs/task3_nmf_offline_outputs/`, including `task3_nmf_coding_frame.csv`, `task3_theme_prevalence_by_brand.csv`, `task3_theme_prevalence_by_skin_type.csv`, `visual_theme_prevalence_by_brand.png`, `visual_theme_by_skin_type_heatmap.png`, and `visual_nmf_topic_bars.png`. A fresh run writes the same kinds of files to the directory passed to `--output-dir`.
+```bash
+python code/Task3/task3_nmf_offline.py --input /path/to/reviews_cleaned.csv --output-dir ./results/task3
+```
 
-## Scope and limitations
+Several course scripts retain absolute paths from their original development environments and may require path adjustments before running on another computer. Tasks are presented in project order, but the repository is not packaged as a one-command pipeline. Task 3's full SBERT variant requires downloading the `all-MiniLM-L6-v2` pretrained model; the offline NMF variant does not run SBERT validation. Some Task 4 scripts also require `shap`, and the optional web enrichment scripts have additional dependencies.
 
-This is the **offline NMF version**. The original project also explored SBERT embeddings, but that validation is disabled here because the pretrained model was unavailable during the local run. Do not interpret this script's output as SBERT-validated. Topic labels are summaries of review language, not causal findings or direct measurements of consumer needs. One dominant theme is assigned per review, even when a review discusses several concerns.
+## Data and Git LFS
 
-The instructor-provided source dataset and review-level outputs are not published in this repository. The review-level analytical table contains review text and author identifiers; only aggregate results and figures are included here.
+The raw CSV files are tracked with **Git LFS** because some exceed GitHub's ordinary file-size limit. Install Git LFS before cloning if you need the raw files, then run `git lfs pull` in the clone. The data was supplied for a university course; confirm the applicable reuse terms before redistributing it outside the scope of this project.
