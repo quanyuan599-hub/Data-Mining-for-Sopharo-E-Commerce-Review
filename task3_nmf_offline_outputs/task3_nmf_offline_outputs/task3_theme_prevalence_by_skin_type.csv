@@ -1,0 +1,41 @@
+﻿skin_type,theme_label,review_count,share_within_skin_type
+Unknown,"Acne, Breakouts and Congestion",8,0.08421052631578947
+Unknown,Cleansing and Makeup Removal,18,0.18947368421052632
+Unknown,Exfoliation and Brightening,27,0.28421052631578947
+Unknown,Hydration and Moisture Barrier,8,0.08421052631578947
+Unknown,Lightweight Cream Texture and Finish,14,0.14736842105263157
+Unknown,"Texture, Pores and Smoothness",9,0.09473684210526316
+Unknown,Usage Amount and Product Longevity,1,0.010526315789473684
+Unknown,"Value, Size and Repurchase",10,0.10526315789473684
+combination,"Acne, Breakouts and Congestion",363,0.11273291925465838
+combination,Cleansing and Makeup Removal,428,0.13291925465838508
+combination,Exfoliation and Brightening,880,0.2732919254658385
+combination,Hydration and Moisture Barrier,206,0.06397515527950311
+combination,Lightweight Cream Texture and Finish,431,0.13385093167701864
+combination,"Texture, Pores and Smoothness",330,0.10248447204968944
+combination,Usage Amount and Product Longevity,185,0.05745341614906832
+combination,"Value, Size and Repurchase",397,0.1232919254658385
+dry,"Acne, Breakouts and Congestion",75,0.06684491978609626
+dry,Cleansing and Makeup Removal,151,0.13458110516934046
+dry,Exfoliation and Brightening,291,0.25935828877005346
+dry,Hydration and Moisture Barrier,165,0.14705882352941177
+dry,Lightweight Cream Texture and Finish,136,0.12121212121212122
+dry,"Texture, Pores and Smoothness",95,0.08467023172905526
+dry,Usage Amount and Product Longevity,60,0.053475935828877004
+dry,"Value, Size and Repurchase",149,0.13279857397504458
+normal,"Acne, Breakouts and Congestion",52,0.06970509383378017
+normal,Cleansing and Makeup Removal,130,0.1742627345844504
+normal,Exfoliation and Brightening,205,0.27479892761394104
+normal,Hydration and Moisture Barrier,53,0.07104557640750671
+normal,Lightweight Cream Texture and Finish,85,0.11394101876675604
+normal,"Texture, Pores and Smoothness",89,0.1193029490616622
+normal,Usage Amount and Product Longevity,41,0.054959785522788206
+normal,"Value, Size and Repurchase",91,0.12198391420911528
+oily,"Acne, Breakouts and Congestion",125,0.15299877600979192
+oily,Cleansing and Makeup Removal,103,0.12607099143206854
+oily,Exfoliation and Brightening,216,0.26438188494492043
+oily,Hydration and Moisture Barrier,38,0.046511627906976744
+oily,Lightweight Cream Texture and Finish,129,0.15789473684210525
+oily,"Texture, Pores and Smoothness",70,0.08567931456548347
+oily,Usage Amount and Product Longevity,46,0.056303549571603426
+oily,"Value, Size and Repurchase",90,0.11015911872705018

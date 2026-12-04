@@ -1,0 +1,4 @@
+task3_analytical_dataset_6000.csv
+nmf_document_topic_weights.csv
+__pycache__/
+*.pyc
